@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WizSystem — Aero Glass</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131c25;color:#eaf3fa;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:18px}
+.device{width:430px;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.screen{position:relative;overflow:hidden;isolation:isolate;color:#0d314c;background:#247cc4 url('../assets/aero-wallpaper.png') center / 400px 240px no-repeat;flex:none;box-shadow:0 10px 24px #0006;--ink:#0d314c;--secondary:#254c64;--glass:linear-gradient(180deg,rgba(244,253,255,.92),rgba(213,239,250,.80));--rim:#ffffffb8;--accent:#1761a1}
+.upper{width:400px;height:240px}.lower{width:320px;height:240px}
+.screen.night{background:radial-gradient(ellipse at 70% 0%,#6a358a,#211339 62%,#111124);--ink:#faf6ff;--secondary:#e0d4f4;--glass:linear-gradient(180deg,#49365ce8,#221c38e8);--rim:#cab5f88c;--accent:#dabaff;color:var(--ink)}
+.glass{background:var(--glass);border:1px solid var(--rim);box-shadow:inset 0 1px 1px #fff9,inset 0 -2px 3px #fff3,0 3px 8px #0f324c35;backdrop-filter:blur(4px) saturate(1.2);color:var(--ink)}
+.brand{position:absolute;top:15px;left:18px;color:white;font-size:13px;font-weight:600;letter-spacing:.1px;text-shadow:0 1px 3px #073b6c}
+.time{position:absolute;top:35px;left:16px;font-size:37px;line-height:1;font-weight:400;letter-spacing:-.7px;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 2px 4px #0a417880}
+.date{position:absolute;top:77px;left:18px;font-size:13px;color:white;text-shadow:0 1px 3px #073b6c}
+.hero-icon{position:absolute;right:28px;top:29px;width:104px;height:104px;filter:drop-shadow(0 6px 6px #164c7130);transition:transform 150ms ease-out}
+.ribbon{position:absolute;left:14px;right:14px;bottom:13px;height:53px;border-radius:15px;padding:8px 13px;display:flex;justify-content:space-between;align-items:center}
+/* Only the top information ribbon uses the clear, optically displaced material. */
+.upper:not(.night) .ribbon{isolation:isolate;overflow:hidden;background:rgba(226,255,245,.22);border-color:#f7fffedb;box-shadow:inset 0 1px 2px #fff,inset 0 -2px 3px #fff8,0 3px 8px #12463045;backdrop-filter:blur(4px) saturate(1.25)}
+.upper:not(.night) .ribbon::before{content:"";position:absolute;inset:-2px;z-index:-1;background-image:linear-gradient(170deg,rgba(239,255,253,.54),rgba(220,255,239,.29)),url('../assets/aero-wallpaper.png');background-size:100% 100%,420px 252px;background-position:center,-22px -182px;background-repeat:no-repeat;filter:blur(2px) saturate(1.16)}
+.upper:not(.night) .ribbon::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 2px 2px #fff9,inset 1px 0 3px #fff6,inset 0 -2px 3px #ddfffa80}
+.ribbon>*{position:relative;z-index:1}
+.ribbon h1{font-size:19px;line-height:22px;font-weight:600;margin:0 0 1px}.ribbon p{font-size:11px;line-height:14px;margin:0;color:var(--secondary)}.keyhint{font-size:11px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:5px}.key{display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid currentColor;border-radius:50%;font-size:11px}
+.titlebar{position:absolute;left:16px;right:16px;top:12px;display:flex;justify-content:space-between;align-items:center;color:#fff;text-shadow:0 1px 3px #073b6c;font-size:12px;font-weight:600}
+.dock{position:absolute;left:8px;right:8px;top:44px;height:168px;border-radius:16px;display:grid;grid-template-columns:repeat(3,96px);grid-template-rows:repeat(2,76px);gap:6px 4px;padding:2px 3px}
+.app{position:relative;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;cursor:pointer;border-radius:12px;display:flex;align-items:center;flex-direction:column;justify-content:flex-start;padding:4px 0 0;gap:2px;outline:0;min-width:0}
+.app.selected{border-color:color-mix(in srgb,var(--accent),transparent 30%);background:linear-gradient(180deg,#fff7,#57a3cd22);box-shadow:inset 0 1px 1px #fffc,inset 0 -1px 2px #fff4}
+.app.selected:after{content:'';position:absolute;bottom:3px;left:calc(50% - 10px);width:20px;height:2px;border-radius:2px;background:var(--accent)}
+.app:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.app .glyph{width:47px;height:47px;object-fit:contain;transition:transform 140ms ease-out}.app.selected .glyph{transform:scale(1.08)}.app:active .glyph{transform:scale(.94)}
+.label{font-size:11px;line-height:14px;white-space:nowrap;font-weight:600}
+.footer{position:absolute;bottom:7px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 3px #073b46;font-size:11px;font-weight:600}
+.content{position:absolute;left:12px;right:12px;top:44px;height:168px;border-radius:16px;background:var(--glass);color:var(--ink);padding:16px;border:1px solid var(--rim);box-shadow:inset 0 1px 2px #fff9,inset 0 -2px 3px #fff3,0 3px 8px #0f324c35}
+.lower:not(.night) :is(.dock,.content){isolation:isolate;overflow:hidden;background:rgba(226,255,245,.22);border-color:#f7fffedb;box-shadow:inset 0 1px 2px #fff,inset 0 -2px 3px #fff8,0 3px 8px #12463045;backdrop-filter:blur(4px) saturate(1.25)}
+.lower:not(.night) :is(.dock,.content)::before{content:"";position:absolute;inset:-2px;z-index:-1;background-image:linear-gradient(170deg,rgba(239,255,253,.61),rgba(220,255,239,.46)),url('../assets/aero-wallpaper.png');background-size:100% 100%,420px 252px;background-position:center,-56px -48px;background-repeat:no-repeat;filter:blur(3px) saturate(1.13)}
+.lower:not(.night) .content::before{background-position:center,-60px -48px}
+.lower:not(.night) :is(.dock,.content)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 2px 2px #fff9,inset 1px 0 3px #fff6,inset 0 -2px 3px #ddfffa80}
+.lower .app.selected{background:linear-gradient(180deg,#ffffff45,#bdf2e723);border:1px solid color-mix(in srgb,var(--accent),transparent 30%);box-shadow:inset 0 1px 2px #fff,0 1px 4px #1a586b26}
+.lower:not(.night) .content button{background:linear-gradient(180deg,#ffffff40,#bdf2e732);box-shadow:inset 0 1px 2px #fff;border-color:#1a65877d;color:var(--ink)}
+.content h2{font-size:17px;margin:0 0 12px}.content p{font-size:12px;line-height:1.5;margin:0}.content button{border:1px solid var(--accent);border-radius:11px;color:var(--ink);font-size:13px;background:var(--glass);padding:10px 12px;min-height:44px;width:100%;text-align:left;cursor:pointer}
+.content .widget-clock{font-size:36px;font-variant-numeric:tabular-nums}.gone{display:none!important}
+@media(max-width:430px){body{padding:10px}.device{width:400px;transform:scale(var(--scale,1));transform-origin:top center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="device" aria-label="WizSystem two-screen design preview">
+<section class="screen upper" aria-label="Top screen">
+<div class="brand">WizSystem</div><div class="time" id="time">09:41</div><div class="date" id="date"></div>
+<img class="hero-icon" id="hero" alt="">
+<div class="glass ribbon"><div><h1 id="name">Games</h1><p id="description">Nintendo 3DS · DS · DSi</p></div><div class="keyhint"><span class="key" id="topkey">A</span><span id="topaction">Open</span></div></div>
+</section>
+<section class="screen lower" aria-label="Touch screen">
+<div class="titlebar"><span id="heading">Home</span><span id="theme">Aero Glass</span></div>
+<div class="glass dock" id="dock"></div>
+<div class="content gone" id="panel"></div>
+<div class="footer" id="footer">D-pad or touch · A Open</div>
+</section>
+</main>
+<script>
+const apps=[['Games','Nintendo 3DS · DS · DSi'],['Homebrew','Community applications'],['Files','SD card storage'],['Settings','Appearance and preferences'],['System apps','WizSystem applications'],['Widgets','Clock and system info']];
+const $=id=>document.getElementById(id);let focus=0,page=-1,night=false,swRunning=false,swStart=0,swElapsed=0,timer=false,dsFiles=false,minutes=5,tmRunning=false,tmStart=0,tmLeft=300000;
+const icon=i=>'../assets/aero-icons/'+i+'.png';
+for(let i=0;i<apps.length;i++){let b=document.createElement('button');b.className='app';b.innerHTML='<img class="glyph" alt="" src="'+icon(i)+'"><span class="label">'+apps[i][0]+'</span>';b.addEventListener('focus',()=>{focus=i;render()});b.addEventListener('click',()=>{focus=i;open()});$('dock').append(b)}
+function updateClock(){const d=new Date();$('time').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('date').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});if(page===5){const c=$('widget-clock');if(c)c.textContent=$('time').textContent}}
+function render(){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('night',night));$('hero').src=icon(focus);$('name').textContent=apps[focus][0];$('description').textContent=apps[focus][1];$('topkey').textContent=page<0?'A':'B';$('topaction').textContent=page<0?'Open':'Back';$('heading').textContent=page<0?'Home':apps[page][0];$('theme').textContent=night?'Aero Night':'Aero Glass';$('footer').textContent=page<0?'D-pad or touch · A Open':'B Back';$('dock').classList.toggle('gone',page>=0);$('panel').classList.toggle('gone',page<0);[...$('dock').children].forEach((b,i)=>{b.classList.toggle('selected',i===focus);b.setAttribute('aria-pressed',String(i===focus))});if(page===3){$('panel').innerHTML='<h2>Appearance</h2><button id="switch">Theme: '+(night?'Aero Night':'Aero Glass')+'</button>';$('switch').onclick=toggle}else if(page===5){$('panel').innerHTML='<h2>Local time</h2><p class="widget-clock" id="widget-clock">'+$('time').textContent+'</p><p>Battery and SD space available on console.</p>'}else if(page===4){$('panel').innerHTML='<h2>'+(timer?'Timer':'Stopwatch')+'</h2><p class="widget-clock" id="stopwatch">00:00.0</p><div style="display:flex;gap:8px;margin-top:8px"><button id="sw-toggle">'+((timer?tmRunning:swRunning)?'Pause':'Start')+'</button><button id="sw-reset">Reset</button></div>';$('sw-toggle').onclick=toggleStopwatch;$('sw-reset').onclick=resetStopwatch;$('footer').textContent=timer?'Switch to stopwatch · ← → minutes':'Switch to timer · B Back';updateStopwatch()}else if(page>=0){let sub=page===0?(dsFiles?'DS files on SD card':'Installed 3DS / DSi titles'):page===1?'sdmc:/3ds':'sdmc:/';let status=page===0?(dsFiles?'Open DS files or cartridges through TWiLight Menu++ on console.':'Installed titles and DS forwarders are detected on console.'):page===1?'Homebrew entries are read from the console SD card.':'Browse SD files. Copy, rename and delete inside the WizSystem workspace.';$('panel').innerHTML='<h2>'+sub+'</h2><p>'+status+'</p><p style="margin-top:12px">Console data unavailable in preview.</p>';if(page===0)$('footer').textContent=dsFiles?'Switch to installed titles · B Back':'Switch to DS files · B Back'}}
+function timerRemaining(){return Math.max(0,tmLeft-(tmRunning?performance.now()-tmStart:0))}
+function updateStopwatch(){const e=$('stopwatch');if(!e)return;let ms=timer?timerRemaining():swElapsed+(swRunning?performance.now()-swStart:0);let sec=timer?Math.ceil(ms/1000):Math.floor(ms/1000);e.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')+(timer?'':'.'+Math.floor(ms/100)%10);if(timer&&tmRunning&&!ms){tmRunning=false;tmLeft=0;$('sw-toggle').textContent='Start'}}
+function toggleStopwatch(){if(timer){if(tmRunning)tmLeft=timerRemaining();else{if(!tmLeft)tmLeft=minutes*60000;tmStart=performance.now()}tmRunning=!tmRunning}else{if(swRunning)swElapsed+=performance.now()-swStart;else swStart=performance.now();swRunning=!swRunning}render()}
+function resetStopwatch(){if(timer){tmRunning=false;tmLeft=minutes*60000;render()}else{swElapsed=0;swStart=performance.now();updateStopwatch()}}
+$('footer').onclick=()=>{if(page===4){timer=!timer;render()}else if(page===0){dsFiles=!dsFiles;render()}};
+setInterval(updateStopwatch,100);
+function open(){page=focus;render()}function back(){page=-1;render()}function toggle(){night=!night;render()}
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter','Escape','a','b','A','B'].includes(e.key))e.preventDefault();if(e.key==='Escape'||e.key.toLowerCase()==='b'){back();return}if(e.key==='Enter'||e.key.toLowerCase()==='a'){if(page<0)open();else if(page===3)toggle();else if(page===4)toggleStopwatch();return}if(page===4&&timer&&!tmRunning&&['ArrowLeft','ArrowRight'].includes(e.key)){minutes=Math.max(1,Math.min(60,minutes+(e.key==='ArrowRight'?1:-1)));tmLeft=minutes*60000;updateStopwatch();return}if(page>=0)return;const x=focus%3,y=Math.floor(focus/3);if(e.key==='ArrowLeft'&&x>0)focus--;if(e.key==='ArrowRight'&&x<2)focus++;if(e.key==='ArrowUp'&&y>0)focus-=3;if(e.key==='ArrowDown'&&y<1)focus+=3;render()});
+function fit(){document.querySelector('.device').style.setProperty('--scale',Math.min(1,(innerWidth-20)/400))}addEventListener('resize',fit);fit();updateClock();setInterval(updateClock,1000);render();
+</script>
+</body></html>
