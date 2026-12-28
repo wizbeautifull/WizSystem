@@ -1,0 +1,30 @@
+name: Build WizSystem
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test
+
+  native:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make clean all
+      - run: test -s build/WizSystem.3dsx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WizSystem-3dsx
+          path: build/WizSystem.3dsx
+          if-no-files-found: error
